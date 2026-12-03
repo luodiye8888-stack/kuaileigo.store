@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地区与网络代理环境检测｜快雷GO网络诊断向导</title>
+  <meta name="description" content="使用快雷GO地区与网络代理检测工具，快速识别当前受限是企业校园网络管理员主动禁止代理连接，还是受到中国防火长城（GFW）的跨境连接限制，获取针对性配置建议。">
+  <meta name="keywords" content="快雷GO,网络代理检测,地区网络诊断,GFW跨境限制,企业内网禁止代理,代理连通性检测">
+  <link rel="canonical" href="https://kuaileigo.store/env-diag-store.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="地区与网络代理环境检测｜快雷GO网络诊断向导">
+  <meta property="og:description" content="一键读取本机环境特征并交互诊断受限原因，精准区分局域网管理员封锁与跨境防火长城限制。">
+  <meta property="og:url" content="https://kuaileigo.store/env-diag-store.html">
+  <meta property="og:image" content="https://kuaileigo.store/assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+SC:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://kuaileigo.store/">
+        <img class="brand-logo" src="assets/logo.png" alt="快雷GO官方标志" width="36" height="36">
+        <span>快雷GO</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="https://kuaileigo.store/">返回首页</a>
+        <a href="info-w6n5.html">推荐资讯</a>
+        <a class="active" href="env-diag-store.html">代理环境检测</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="https://kuaileigo.store/">快雷GO首页</a>
+          <span>/</span>
+          <span>地区与网络代理检测</span>
+        </nav>
+        <div class="content-card">
+          <div class="live-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>本地浏览器交互检测 · 不上传任何个人隐私</span>
+          </div>
+          <h1 style="margin:0 0 12px;font-size:clamp(1.7rem,3.4vw,2.4rem);">地区与网络代理连接环境检测</h1>
+          <p style="margin:0 0 22px;color:var(--text-muted);">很多用户在连不上海外服务或代理客户端报错时，容易把“本地局域网封锁”误判为“线路失效”。本页帮助你精准区分两种完全不同的受限情形，并给出可执行的排查方案。</p>
+
+          <div class="callout-box">
+            <strong>快捷入口：</strong>完成诊断后，你可以直接前往 <a href="https://kuaileigo.store/">快雷GO官网首页</a> 查看适配当前环境的低延迟专线与客户端配置指引。
+          </div>
+
+          <div class="grid-2" style="margin:26px 0 30px;">
+            <article class="card glow-card">
+              <span class="client-badge">受限情形一</span>
+              <h3>网络管理员主动禁止代理连接</h3>
+              <p>常见于企业办公内网、校园网、金融与政企单位以及部分公共场所无线网络。管理员通过出口网关、端口白名单、证书检测或准入客户端，主动拦截常见代理端口、未知加密协议及代理客户端进程。表现为切换至个人手机热点后立刻恢复正常。</p>
+            </article>
+            <article class="card glow-card">
+              <span class="client-badge">受限情形二</span>
+              <h3>受到中国防火长城（GFW）的跨境连接限制</h3>
+              <p>常见于中国大陆家庭宽带与个人 4G/5G 移动流量。访问国内站点完全正常，但直连海外流媒体、AI 工具、学术站点或普通海外中转服务器时出现域名解析异常、连接重置、晚高峰严重丢包或握手超时。需依托合规加密专线与智能分流稳定访问。</p>
+            </article>
+          </div>
+
+          <h2 style="margin:0 0 12px;">交互式环境检测向导</h2>
+          <p style="margin:0 0 16px;color:var(--text-muted);">第一步：点击下方按钮读取本机浏览器开放的时区与网络估算参数（全部在本地完成，不记录日志）。</p>
+          <div style="margin-bottom:16px;">
+            <button id="btn-auto-env" type="button" class="btn btn-secondary">一键读取本机环境参数</button>
+          </div>
+          <div id="env-summary" class="callout-box" style="margin-bottom:26px;">
+            点击上方“一键读取本机环境参数”按钮，即可查看当前时区、语言与网络连通快照。
+          </div>
+
+          <form id="proxy-diag-form">
+            <h3 style="margin:0 0 8px;">第二步：选择你当前所处的网络类型</h3>
+            <div class="diag-options">
+              <label class="diag-option">
+                <input type="radio" name="netEnv" value="home" checked>
+                <span><strong>家庭宽带 / 个人手机流量</strong><br><small style="color:var(--text-muted);">电信、联通、移动宽带或个人 5G 热点</small></span>
+              </label>
+              <label class="diag-option">
+                <input type="radio" name="netEnv" value="corp">
+                <span><strong>公司办公网 / 校园网 / 公共热点</strong><br><small style="color:var(--text-muted);">由单位网络管理员统一管控出口</small></span>
+              </label>
+            </div>
+
+            <h3 style="margin:0 0 8px;">第三步：选择你遇到的主要现象</h3>
+            <div class="diag-options">
+              <label class="diag-option">
+                <input type="radio" name="symptom" value="cross" checked>
+                <span><strong>国内网页秒开，海外网站打不开</strong><br><small style="color:var(--text-muted);">访问海外影音、AI 平台超时或连接被重置</small></span>
+              </label>
+              <label class="diag-option">
+                <input type="radio" name="symptom" value="portal">
+                <span><strong>代理软件完全无法握手，换手机热点就正常</strong><br><small style="color:var(--text-muted);">疑似局域网网关屏蔽了代理端口或特征</small></span>
+              </label>
+              <label class="diag-option">
+                <input type="radio" name="symptom" value="slow">
+                <span><strong>白天能用，晚上 20 点后卡顿转圈</strong><br><small style="color:var(--text-muted);">跨境出口拥塞与晚高峰限速现象</small></span>
+              </label>
+              <label class="diag-option">
+                <input type="radio" name="symptom" value="mixed">
+                <span><strong>不确定，部分海外网站偶尔能连上</strong><br><small style="color:var(--text-muted);">需要分步隔离路由器与出口因素</small></span>
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">生成精准诊断报告与线路建议</button>
+          </form>
+
+          <div id="diag-result" class="diag-result" aria-live="polite"></div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:34px 0 24px;">
+          <p style="margin:0;color:var(--text-muted);">想深入理解企业内网审计与跨境防火长城的技术差异？欢迎阅读我们的专题长文：<a href="articles/diyu-wangluo-xianzhi.html">《企业内网限制与跨境防火长城区别详解：不同网络环境如何安全用梯子》</a>，或直接返回 <a href="index.html">快雷GO首页</a> 体验全场景低延迟加速。</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">© 快雷GO（kuaileigo.store）</div>
+      <nav class="footer-links" aria-label="页脚导航">
+        <a href="sitemap.html" target="_blank">网站地图</a>
+        <a href="about.html" target="_blank">关于我们</a>
+        <a href="terms.html" target="_blank">服务条款</a>
+        <a href="privacy.html" target="_blank">隐私政策</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="ui.js" defer></script>
+</body>
+</html>
